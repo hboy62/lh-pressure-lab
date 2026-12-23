@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>支撑演示素材 · LOST HORIZON</title>
+  
+  
+<link rel="stylesheet" href="samples-2450dddfba74.css">
+<script defer src="samples-fb732fae7860.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="index.html?guide=0"><img src="assets/lh.svg" width="136" height="32" alt="LOST HORIZON"></a>
+      <a id="home" data-i="home" href="index.html?guide=0">展示首页</a>
+      <a id="more" data-i="more" href="gallery.html">A+ 素材库</a>
+      <button id="lang" type="button">EN</button>
+    </nav>
+  </header>
+  <main>
+    <div class="title">
+      <div><p>Model Y <span> / </span> AirSoft 4.5</p><h1 data-i="title">支撑演示素材</h1></div>
+      <div class="modes" role="group" data-label="category">
+        <button data-mode="film" data-i="film" aria-pressed="true">动态演示</button>
+        <button data-mode="light" data-i="light" aria-pressed="false">产品布光</button>
+      </div>
+    </div>
+    <div class="library">
+      <div class="player">
+        <div id="stage" data-paper="white">
+          <img id="still" alt="">
+          <video playsinline muted preload="auto" loop hidden></video>
+        </div>
+        <div class="bar" id="transport">
+          <button id="play" data-label="play">
+            <svg role="presentation" viewBox="0 0 16 16" width="16" height="16"><path d="M4 1.7 14 8 4 14.3Z"/></svg>
+          </button>
+          <input id="scrub" type="range" data-label="timeline" min="0" max="4800" step="10" value="0">
+          <output id="clock" for="scrub">0.0 / 4.8 s</output>
+          <button id="photo" data-i="still" aria-pressed="true">看静帧</button>
+        </div>
+        <div class="bar" id="swatches" hidden>
+          <span data-i="paper">预览背景</span>
+          <button data-swatch="white" aria-pressed="true" data-label="white"></button>
+          <button data-swatch="navy" aria-pressed="false" data-label="navy"></button>
+          <button data-swatch="clear" aria-pressed="false" data-label="clear"></button>
+          <small data-i="alpha">PNG 保留透明背景</small>
+        </div>
+        <div id="message" role="status" hidden></div>
+      </div>
+      <aside id="scenes" data-label="scenes"></aside>
+      <div class="actions">
+        <a id="enter" class="primary"><span data-i="enter">进入场景</span>
+          <svg role="presentation" width="16" height="16" viewBox="0 0 18 18"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 15 15 3M5 3H15V13"/></svg>
+        </a>
+        <a id="kit" download></a>
+        <a id="png">PNG</a>
+        <a id="mp4">MP4</a>
+      </div>
+    </div>
+    <footer>
+      <p data-i="note">压力、下陷与回弹均为模拟示意，未经实测标定。</p>
+      <a href="exports/CREDITS.txt" data-i="credits" target="_blank" rel="noopener">素材署名</a>
+    </footer>
+  </main>
+</body>
+</html>

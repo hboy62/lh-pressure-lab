@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三姿压力对照 · LOST HORIZON</title>
+<link rel="icon" href="data:,">
+
+<link rel="stylesheet" href="compare-a700994b2506.css">
+<script defer src="figures-639e4f5d31d5.js"></script>
+<script defer src="compare-c3b0967842aa.js"></script>
+</head>
+<body>
+<div id="teamLoad" role="status" hidden>
+  <img src="assets/lh.svg" alt="LOST HORIZON" width="190" height="45">
+  <span></span>
+  <i></i>
+  <a href="" hidden></a>
+</div>
+<style>
+  #teamLoad:not([hidden]){display:flex;position:fixed;inset:0;z-index:2147483646;margin:0;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse 70% 90% at 48% 40%,#365572,transparent),#1c354b;color:#ddedf8;isolation:isolate;transition:opacity .25s}
+  #teamLoad::before{position:absolute;inset:0;content:"";z-index:-1;opacity:.075;background-image:linear-gradient(90deg,#cceaff 1px,transparent 1px),linear-gradient(#cceaff 1px,transparent 1px);background-size:56px 56px}
+  #teamLoad img{width:min(42vw,190px);height:auto;filter:brightness(0) invert(1)}
+  #teamLoad span{font:500 14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:28px 18px 16px;text-align:center;letter-spacing:.02em}
+  #teamLoad i{display:block;position:relative;width:156px;height:2px;background:#fff3;overflow:hidden}
+  #teamLoad i::after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,transparent,#bde9ff,transparent);animation:teamWait 1.6s ease-in-out infinite}
+  #teamLoad a:not([hidden]){display:block;color:white;padding:14px}
+  @keyframes teamWait{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  @media(prefers-reduced-motion:reduce){#teamLoad i::after{animation:none}}
+</style>
+<script>
+(()=>{
+  const box=document.querySelector('#teamLoad'),label=box.querySelector('span'),action=box.querySelector('a');
+  const en=new URLSearchParams(location.search).get('lang')==='en';
+  label.textContent=en?'Loading three sleep positions…':'正在加载三种睡姿…';
+  box.hidden=false;
+  function fail(){
+    label.textContent=en?'The page is taking longer to load. Check your connection.':'加载时间较长，请检查网络连接。';
+    action.href=location.href;action.textContent=en?'Reload':'重新加载';action.hidden=false;
+  }
+  const retry=setTimeout(fail,25000);
+  const onFail=event=>{if(event.target?.tagName==='SCRIPT')fail()};
+  window.addEventListener('error',onFail,true);
+  document.addEventListener('DOMContentLoaded',()=>{
+    const ready=()=>document.querySelector('#stage[aria-busy="false"],body.no3d,#print:enabled');
+    const done=()=>{
+      if(!ready())return;
+      obs.disconnect();clearTimeout(retry);window.removeEventListener('error',onFail,true);
+      box.style.pointerEvents='none';box.style.opacity='0';setTimeout(()=>box.remove(),280);
+    };
+    const obs=new MutationObserver(done);
+    obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-busy','class','disabled']});
+    done();
+  },{once:true});
+})();
+</script>
+
+<header><nav>
+<a href="index.html" class="logo"><img width="139" height="33" src="assets/lh.svg" alt="LOST HORIZON"></a>
+<a href="index.html?guide=0" id="return" data-t="return">返回展示</a>
+<div class="space"></div>
+<button id="locale" type="button">EN</button>
+<button id="print" class="primary" disabled data-t="save">导出对照图</button>
+</nav></header>
+<main>
+<div class="lead">
+  <div><h1 data-t="title">三姿压力对照</h1><div id="spec"></div></div>
+  <div class="controls">
+    <div class="seg" id="ink" role="group"><button aria-pressed="true" data-ink="zone" data-t="zone">区域压力</button><button aria-pressed="false" data-ink="raw" data-t="contact">原始接触</button></div>
+    <div class="key"><span data-t="legend">压力</span><span>0</span><i></i><span>80+ mmHg</span></div>
+  </div>
+</div>
+<div id="chart" aria-busy="true">
+ <div class="corner"><span data-t="pose">睡姿</span><span data-t="fill">充气刻度</span></div>
+ <div class="head"><b data-t="soft">不充气</b><span>0</span><small>0 kPa</small></div>
+ <div class="head active"><b data-t="middle">自选</b><output for="range" id="dial">50</output><small id="kPa">0.50 kPa</small>
+  <input type="range" id="range" min="1" max="99" step="1" value="50" disabled>
+ </div>
+ <div class="head"><b data-t="full">满气</b><span>100</span><small>2.20 kPa</small></div>
+</div>
+<div class="notes"><span id="how" role="status"></span><button id="reset" type="button" data-t="reset">重置刻度</button></div>
+<div class="report"><span data-t="sim">模拟示意，未经实测标定。各列气压均为承重前的表压。</span>
+<button type="button" id="saveSet" disabled data-t="saveSet">导出中栏三姿图</button></div>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle">
+ <div class="dhead"><h2 id="detailTitle"></h2><button id="close" data-t="close">关闭</button></div>
+ <div class="plot"><canvas id="view" width="1500" height="756"></canvas><span id="pointer" hidden></span></div>
+ <dl><div><dt id="pressureName"></dt><dd id="pressure"></dd></div><div><dt data-t="depth">最大下陷</dt><dd id="depth"></dd></div><div><dt data-t="area">接触面积</dt><dd id="area"></dd></div></dl>
+ <div class="df"><small id="tip"></small><a class="primary" href="index.html" id="jump" data-t="jump">查看 3D</a></div>
+</dialog>
+
+
+
+
+
+
+
+
+</body></html>

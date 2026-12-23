@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh" data-type="software">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="切换三种睡姿，查看 Model Y 一代床垫的下陷和压力分布，导出电脑端和移动端 A+ 素材。">
+<meta name="theme-color" content="#2D455C">
+<meta property="og:title" content="LOST HORIZON · 睡姿与床垫支撑">
+<meta property="og:description" content="三种睡姿的受力示意与 A+ 素材导出。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="exports/LH-A04-studio-pc.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Pressure by sleep position · LOST HORIZON</title>
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="assets/lh.svg">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="stylesheet" href="index-bc200c0b6691.css">
+<script defer src="figures-639e4f5d31d5.js"></script>
+<script defer src="studio-bcc4fe6088a3.js"></script>
+</head>
+<body data-lab="show">
+<div id="teamLoad" role="status" hidden>
+  <img src="assets/lh.svg" alt="LOST HORIZON" width="190" height="45">
+  <span></span>
+  <i></i>
+  <a href="" hidden></a>
+</div>
+<style>
+  #teamLoad:not([hidden]){display:flex;position:fixed;inset:0;z-index:2147483646;margin:0;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse 70% 90% at 48% 40%,#365572,transparent),#1c354b;color:#ddedf8;isolation:isolate;transition:opacity .25s}
+  #teamLoad::before{position:absolute;inset:0;content:"";z-index:-1;opacity:.075;background-image:linear-gradient(90deg,#cceaff 1px,transparent 1px),linear-gradient(#cceaff 1px,transparent 1px);background-size:56px 56px}
+  #teamLoad img{width:min(42vw,190px);height:auto;filter:brightness(0) invert(1)}
+  #teamLoad span{font:500 14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:28px 18px 16px;text-align:center;letter-spacing:.02em}
+  #teamLoad i{display:block;position:relative;width:156px;height:2px;background:#fff3;overflow:hidden}
+  #teamLoad i::after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,transparent,#bde9ff,transparent);animation:teamWait 1.6s ease-in-out infinite}
+  #teamLoad a:not([hidden]){display:block;color:white;padding:14px}
+  @keyframes teamWait{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  @media(prefers-reduced-motion:reduce){#teamLoad i::after{animation:none}}
+</style>
+<script>
+(()=>{
+  const box=document.querySelector('#teamLoad'),label=box.querySelector('span'),action=box.querySelector('a');
+  const en=new URLSearchParams(location.search).get('lang')==='en';
+  label.textContent=en?'Loading three sleep positions…':'正在加载三种睡姿…';
+  box.hidden=false;
+  function fail(){
+    label.textContent=en?'The page is taking longer to load. Check your connection.':'加载时间较长，请检查网络连接。';
+    action.href=location.href;action.textContent=en?'Reload':'重新加载';action.hidden=false;
+  }
+  const retry=setTimeout(fail,25000);
+  const onFail=event=>{if(event.target?.tagName==='SCRIPT')fail()};
+  window.addEventListener('error',onFail,true);
+  document.addEventListener('DOMContentLoaded',()=>{
+    const ready=()=>document.querySelector('#stage[aria-busy="false"],body.no3d,#print:enabled');
+    const done=()=>{
+      if(!ready())return;
+      obs.disconnect();clearTimeout(retry);window.removeEventListener('error',onFail,true);
+      box.style.pointerEvents='none';box.style.opacity='0';setTimeout(()=>box.remove(),280);
+    };
+    const obs=new MutationObserver(done);
+    obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-busy','class','disabled']});
+    done();
+  },{once:true});
+})();
+</script>
+
+<a class="skip" href="#explore" data-i18n="skip">跳到睡姿预览</a>
+
+<nav class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#explore"><img alt="LOST HORIZON" width="135" height="32" src="assets/lh.svg"><span data-i18n="navLab">Pressure lab</span><em class="ver">v5.8</em></a>
+    <div id="tourTools">
+      <button id="demoButton" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg><span data-i18n="demo">技术演示</span></button>
+      <button id="labButton" disabled aria-haspopup="dialog" aria-controls="labRoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h4c3 0 2 6 6 6s3-6 6-6h4M2 17h20M12 2v5m-2-2 2 2 2-2"/></svg><span data-i18n="response"></span></button>
+      <button id="structureButton" aria-haspopup="dialog" aria-controls="structureView" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span></span></button>
+      <button id="guideButton" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><path d="M9 9a3 3 0 1 1 4.4 2.6Q12 12.4 12 14m0 3v.15"/></svg><span data-i18n="guide">新手指引</span></button>
+    </div>
+    <div class="navlinks">
+      <a href="#maps" data-i18n="navMaps">Pressure maps</a>
+      <a href="#calibration" data-i18n="navCal"></a>
+      <a href="#sources" data-i18n="navSources">Sources</a>
+      <a href="#data" data-i18n="navData">Data</a>
+      <a href="#method" data-i18n="navMethod">Method</a>
+    </div>
+    <div id="lab" class="seg" role="group" aria-label="Mode">
+      <button data-lab="show" data-i18n="showMode">Presentation</button>
+      <button data-lab="pro" data-i18n="proMode">Professional</button>
+    </div>
+    <button id="openArt" class="primary" aria-haspopup="dialog" aria-controls="art" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span data-i18n="openArt">导出 A+ 素材</span></button>
+    <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="zh">中文</button></div>
+  </div>
+</nav>
+
+
+<dialog id="art" aria-labelledby="artTitle">
+  <div class="dialogtop">
+    <h2 id="artTitle" data-i18n="artTitle">导出 A+ 素材</h2>
+    <label class="stylePick"><span class="styleSample" aria-hidden="true"></span><select id="artStyle" aria-label="渲染风格"><option value="dark" data-i18n="blueprint">蓝图透视</option><option value="light" data-i18n="productLight">白底产品</option></select></label>
+    <button type="button" id="artLights" aria-haspopup="dialog" aria-controls="renderPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg><span data-rig="light"></span></button>
+    <button id="closeArt" aria-label="关闭" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="artbar">
+    <div class="seg" id="compositions" role="group" aria-label="Layout">
+      <button data-comp="studio" data-i18n="studioBoard"></button>
+      <button data-comp="map" data-i18n="mapBoard"></button>
+      <button data-comp="combined" data-i18n="combinedBoard">产品、压力与下陷</button>
+      <button data-comp="cutout" data-i18n="cutout"></button>
+    </div>
+    <div id="formats" class="seg" role="group" aria-label="Size"><button data-format="pc" data-i18n="desktop"></button><button data-format="mobile" data-i18n="mobile"></button></div>
+  </div>
+  <div class="artWorkarea">
+  <div class="previewArea">
+    <div id="proof" class="proof">
+      <canvas id="artwork" width="1464" height="600" role="img" aria-label="A+"></canvas>
+      <canvas id="artFlow" aria-hidden="true"></canvas>
+      <div id="artHits"></div>
+      <canvas hidden id="filmProof"></canvas>
+      <div id="artState" role="status"></div>
+    </div>
+  </div>
+  <aside id="heatEditor">
+    <div class="roomTabs" role="group" id="roomTabs"></div>
+    <section id="heatRoom" class="room" data-room="heat">
+    <div class="editTop"><strong data-i18n="editHeat"></strong><button id="resetArt" data-i18n="resetArt"></button></div>
+    <div class="editGroup">
+      <div id="editPoses" class="seg"><button data-edit="side" data-i18n="side"></button><button data-edit="back" data-i18n="back"></button><button data-edit="stomach" data-i18n="stomach"></button></div>
+      <div class="editHint"><span data-i18n="dragHeat"></span><button id="resetPose" data-i18n="resetPose"></button></div>
+      <label><span data-i18n="panX"></span><input id="panX" type="range" min="-50" max="50" step="0.5"><output for="panX"></output></label>
+      <label><span data-i18n="panY"></span><input id="panY" type="range" min="-50" max="50" step="0.5"><output for="panY"></output></label>
+      <label><span data-i18n="zoomHeat"></span><input id="zoomHeat" type="range" min="65" max="145"><output for="zoomHeat"></output></label>
+      <div id="cropWarning" hidden><span></span><button id="fitHeat" data-i18n="fitHeat"></button></div>
+    </div>
+    <div class="editGroup panelEdit">
+      <div class="seg" id="heatPaper"><button data-sheet="grid" data-i18n="blueGrid"></button><button data-sheet="paper" data-i18n="contourSheet"></button></div>
+      <div class="panelColors"><span data-i18n="panelFill"></span>
+        <button data-swatch="" class="autoFill"></button><button data-swatch="#2D455C"></button><button data-swatch="#12283C"></button><button data-swatch="#E3EFF6"></button><button data-swatch="#FFFFFF"></button>
+        <label class="ownFill"><input type="color" id="customFill" value="#2d455c"></label>
+      </div>
+      <label><span data-i18n="mesh"></span><input type="range" min="0" max="100" value="50" id="mesh"><output for="mesh"></output></label>
+      <div class="inkTabs" role="group"><button data-ink="soft" data-i18n="softInk"></button><button data-ink="bands" data-i18n="levelInk"></button><button data-ink="sweep" data-i18n="sweepInk"></button></div>
+      <label class="tg"><input type="checkbox" id="animateHeat" checked><span class="sw2"></span><span data-i18n="flowPreview"></span></label>
+    </div>
+    </section>
+    <section class="room" data-room="layout" hidden>
+      <div class="editTop"><strong data-word="presets"></strong><button id="resetDesign" data-word="reset"></button></div>
+      <div class="sheetPicks" id="sheetPicks"></div>
+      <div class="editTop"><span data-word="language"></span><div class="seg"><button data-sheetlang="en">EN</button><button data-sheetlang="zh">中文</button></div></div>
+      <label class="roomInput"><span data-word="headline"></span><input type="text" id="sheetTitle" maxlength="65"></label>
+      <label class="roomInput"><span data-word="tagline"></span><input type="text" id="sheetDeck" maxlength="85"></label>
+      <div class="presetStore"><button id="storeLook" data-word="keep"></button><button id="loadLook" data-word="recall"></button></div>
+      <small id="styleStatus" role="status"></small>
+    </section>
+    <section class="room" data-room="layers" hidden>
+      <div class="editTop"><strong data-word="visible"></strong><button id="layersAll" data-word="showAll"></button></div>
+      <div id="artLayers"></div>
+      <label class="roomInput"><span data-word="separate"></span><select id="soloLayer"></select></label>
+      <button id="soloSave" class="roomButton" data-word="solo"></button>
+      <button id="getLayers" class="roomButton tinted" data-word="zip"></button>
+      <small data-word="registered"></small>
+    </section>
+    <section class="room" data-room="video" hidden>
+      <div class="editTop"><strong data-word="clip"></strong><span id="codecNotice"></span></div>
+      <label class="roomInput"><span data-word="source"></span><select id="filmSource"></select></label>
+      <div class="roomPair">
+        <label class="roomInput"><span data-word="seconds"></span><select id="filmLoops"><option value="1">4.8 s</option><option value="2">9.6 s</option><option value="3">14.4 s</option></select></label>
+        <label class="roomInput"><span data-word="frameRate"></span><select id="filmFps"><option value="15">15 fps</option><option value="25" selected>25 fps</option><option value="30">30 fps</option></select></label>
+      </div>
+      <label class="roomInput"><span data-word="outputSize"></span><select id="filmSize"></select></label>
+      <button class="roomButton" id="previewMovie" data-word="watch"></button>
+      <small id="filmHelp"></small>
+    </section>
+  </aside>
+  </div>
+  <div id="artProgress" hidden><span role="status"></span><progress max="1"></progress><button type="button" id="abortArt" data-word="cancel"></button></div>
+  <div class="artfoot">
+    <div class="artright"><b class="artsize" id="size"></b><span id="artSource"></span></div>
+    <div class="exports"><select id="viewPixels" hidden aria-label="长边像素"><option value="1600">1600 px</option><option value="2400" selected>2400 px</option><option value="3840">3840 px</option></select><select id="artBackdrop" hidden aria-label="背景"><option value="clear" data-i18n="clearBg">透明底</option><option value="scene">蓝图背景</option></select><select id="artType" aria-label="Format"><option value="1">PNG · 1×</option><option value="2">PNG · 2×</option><option value="svg">SVG</option><option value="apng">APNG · 4.8 s</option><option value="layers">ZIP</option><option value="video">MP4</option></select><button id="saveArt" disabled><span data-i18n="saveArt"></span></button></div>
+  </div>
+</dialog>
+<dialog id="labRoom" aria-labelledby="labName">
+  <header class="lrHeader">
+    <div class="lrBrand"><img src="assets/lh.svg" alt="LOST HORIZON"><span id="labName" data-lr="lab"></span></div>
+    <nav id="lrModes" aria-label="Views">
+      <button data-roommode="load" data-lr="load" aria-pressed="true"></button>
+      <button data-roommode="compare" data-lr="compare"></button>
+      <button data-roommode="focus" data-lr="focus"></button>
+    </nav>
+    <div class="lrSave">
+      <button id="lrPng"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PNG</button>
+      <button id="lrVideo" data-lr="movie"></button>
+      <button id="lrClose" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </header>
+  <div id="lrControls">
+    <div id="lrPoses" class="lrSelect">
+      <button data-lrpose="side" data-lr="side"></button>
+      <button data-lrpose="back" data-lr="back"></button>
+      <button data-lrpose="stomach" data-lr="stomach"></button>
+    </div>
+    <div id="lrInfo"></div>
+    <div class="lrOptions">
+      <button data-lrtoggle="body" data-lr="body"></button>
+      <button data-lrtoggle="heat" data-lr="heat"></button>
+      <button id="lrTheme" data-lr="theme"></button>
+    </div>
+  </div>
+  <main class="lrMain" id="lrLoad">
+    <section class="lrFrame">
+      <div class="lrViewport">
+        <div class="lrBadge"><b id="lrStep"></b><span id="lrDesc"></span></div>
+        <button id="lrReset" class="lrHome"><svg viewBox="0 0 24 24"><path d="M4 9a8.4 8.4 0 1 1 .3 7M4 3v6h6"/></svg><span data-lr="reset"></span></button>
+        <div class="lrScene" id="lrScene" tabindex="0"><canvas id="lrGl"></canvas></div>
+        <div class="lrHint" data-lr="orbit"></div>
+      </div>
+      <div id="lrTransport">
+        <button class="lrRun" id="lrPlay"><svg viewBox="0 0 24 24"><path class="lrResume" d="M8 5v14l11-7z" fill="currentColor"/><path class="lrPause" d="M8.5 6v12m7-12v12" stroke-width="3.6"/></svg></button>
+        <div class="lrTrack">
+          <input id="lrTime" type="range" min="0" max="1000" step="1" value="464">
+          <div id="lrChapters"></div>
+        </div>
+        <select id="lrSpeed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+      </div>
+    </section>
+    <aside class="lrAside">
+      <section id="lrAirBox">
+        <label for="lrAir"><span data-lr="inflation"></span><b id="lrLevel"></b></label>
+        <input type="range" min="0" max="100" step="1" id="lrAir">
+        <div id="lrNotches"><button data-lrlevel="0" data-lr="soft"></button><button data-lrlevel="50" data-lr="mid"></button><button data-lrlevel="100" data-lr="firm"></button></div>
+      </section>
+      <section class="lrDepth">
+        <span class="lrK" data-lr="depth"></span>
+        <div class="lrMetric"><b id="lrDepth"></b><small>cm</small></div>
+        <canvas id="lrProfile" width="680" height="188"></canvas>
+        <div class="lrEnds"><span data-lr="head"></span><span data-lr="foot"></span></div>
+      </section>
+      <section class="lrFootprint">
+        <span class="lrK" data-lr="pressure"></span>
+        <canvas id="lrMap" width="620" height="256"></canvas>
+        <div class="lrScale"><span data-lr="low"></span><i></i><span data-lr="high"></span></div>
+      </section>
+    </aside>
+  </main>
+  <section id="lrCompare" hidden>
+    <div class="lrRow">
+      <div class="lrSelect" id="lrCompareTabs">
+        <button data-linkview="plates" data-lr="plates"></button>
+        <button data-linkview="split" data-lr="split"></button>
+        <button data-linkview="sweep" data-lr="sweep"></button>
+      </div>
+      <span class="lrLink"><svg viewBox="0 0 24 24"><path d="M10 7l2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2M9 15l6-6"/></svg><span data-lr="linked"></span></span>
+      <button id="lrLinkReset" data-lr="reset"></button>
+    </div>
+    <div id="lrDeck" data-kind="plates">
+      <div id="lrCards"></div>
+      <div class="lrStack" id="lrStack">
+        <div class="lrStackView">
+          <div class="lrSocket" id="lrA"></div><div class="lrSocket" id="lrB"></div>
+          <div id="lrDivider"><span><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+          <div id="lrEdgeA" class="lrEdge"></div><div id="lrEdgeB" class="lrEdge"></div>
+        </div>
+        <div class="lrMix">
+          <button id="lrAuto"></button><input type="range" id="lrMix" min="0" max="100" step="1" value="50"><output for="lrMix" id="lrMixOut"></output>
+        </div>
+      </div>
+      <div id="lrStrip"></div>
+    </div>
+    <div class="lrBottom">
+      <span class="lrScale"><span data-lr="low"></span><i></i><span data-lr="high"></span></span>
+      <span data-lr="orbit"></span>
+    </div>
+  </section>
+  <section id="lrCut" class="lrMain" hidden>
+    <div class="lrFrame">
+      <div class="lrViewport">
+        <div class="lrBadge"><b id="lrAnatomy"></b><span id="lrStation"></span></div>
+        <button id="lrCutHome" class="lrHome" data-lr="reset"></button>
+        <div id="lrWindow" class="lrSocket"></div>
+        <div class="lrHint" data-lr="orbit"></div>
+      </div>
+      <div id="lrCutControl">
+        <div id="lrLandmarks" class="lrSelect"></div>
+        <input id="lrX" type="range" min="4" step="1" max="188"><div class="lrEnds"><span data-lr="head"></span><span data-lr="foot"></span></div>
+      </div>
+    </div>
+    <div class="lrDetails">
+      <section class="lrPart">
+        <div class="lrRow"><span class="lrK" data-lr="cross"></span><button id="lrPeak" data-lr="follow"></button></div>
+        <canvas id="lrSlice" width="880" height="354"></canvas>
+        <label class="lrRow" for="lrZ"><span data-lr="probe"></span><output id="lrLat"></output></label>
+        <input id="lrZ" type="range" step="1" min="0" max="100">
+        <dl id="lrValues"></dl>
+      </section>
+      <section class="lrPart">
+        <div class="lrRow"><span class="lrK" data-lr="locator"></span><span id="lrSetting"></span></div>
+        <canvas id="lrLocate" width="820" height="324"></canvas>
+        <div class="lrScale"><span data-lr="low"></span><i></i><span data-lr="high"></span></div>
+      </section>
+    </div>
+  </section>
+
+  <div class="lrFoot"><span data-lr="note" id="lrNote"></span><span id="lrMessage" role="status"></span><a id="lrSamples" data-lr="proofs" href="samples.html" target="_blank" rel="noopener"></a></div>
+  <div id="lrJob" hidden><label><span data-lr="writing"></span><b></b></label><progress max="1"></progress><button id="lrAbort" data-lr="cancel"></button></div>
+</dialog>
+
+<dialog id="structureView" aria-labelledby="matHeading">
+  <header>
+    <div><img id="materialModel" src="assets/lh.svg" alt="LOST HORIZON"><h2 id="matHeading"></h2></div>
+    <div id="matTabs" role="group"><button data-tabname="layers" id="matLayers"></button><button data-tabname="slice" id="matSlice"></button><button data-tabname="air" id="matAir"></button></div>
+    <div><button id="matTheme"></button><button autofocus id="matClose"></button></div>
+  </header>
+  <div class="matShell">
+    <section id="matStage">
+      <div class="matLead"><div><b id="matProduct"></b><small id="matSpecs"></small></div><button id="matHeat"></button><button id="matReset"></button></div>
+      <div id="matViewport"></div>
+      <p id="matFail" role="alert" hidden>请启用 WebGL 2 后重新打开。 / Enable WebGL 2 and reopen the view.</p>
+      <div id="matUnder"><span id="matHint"></span><span id="matHeatKey"><b></b><i></i>0 – 80+ mmHg</span></div>
+      <div id="matMode" role="group">
+        <button type="button" id="matPlay">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4L19 12Z"/><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <div>
+          <div><label for="matRange" id="matControl"></label><output for="matRange" id="matProgress"></output></div>
+          <input type="range" id="matRange" step="1">
+          <div><small id="matLeft"></small><small id="matRight"></small></div>
+        </div>
+      </div>
+    </section>
+    <aside id="matSide">
+      <section id="matDetail">
+        <div id="matPicker"></div>
+        <div class="matStory"><h3 id="matLayerTitle"></h3><p id="matLayerText"></p></div>
+      </section>
+      <section id="matReading">
+        <div id="matPoses"></div>
+        <h3 id="matReadTitle"></h3>
+        <canvas id="matProfile" width="640" height="190" role="img" aria-labelledby="matReadTitle"></canvas>
+        <small></small>
+        <div class="matStats">
+          <div><span id="matMax"></span><div><b id="matDepth"></b> cm</div></div>
+          <div><span id="matPeak"></span><div><b id="matPressure"></b> mmHg</div></div>
+        </div>
+        <button id="matJump"></button>
+        <p id="matAirNote"></p>
+      </section>
+      <div class="matActions"><span id="matWarn"></span><small id="matCaption"></small><button id="matExport"></button></div>
+    </aside>
+  </div>
+</dialog>
+<main>
+<section class="hero wrap" id="explore" tabindex="-1" data-enter>
+  <div class="hero-txt">
+    <span class="eyebrow"><i></i><span data-i18n="eyebrow">Simulation · 1 cm resolution</span></span>
+    <h1 class="proHeading" data-i18n="title">Pressure by sleep position</h1>
+    <p class="sub" data-i18n="sub">Select a sleep position to see how pressure shifts.</p>
+    <div id="specLine"></div>
+    <div class="ptabs" id="ptabs">
+      <button data-p="side" class="on"><b data-i18n="side">Side</b><small data-i18n="zSide">Shoulder · Hip</small></button>
+      <button data-p="back"><b data-i18n="back">Back</b><small data-i18n="zBack">Upper back · Hips</small></button>
+      <button data-p="stomach"><b data-i18n="stomach">Stomach</b><small data-i18n="zStomach">Chest · Pelvis</small></button>
+    </div>
+    <div id="studioAir">
+      <div class="airLabel"><button id="airTitle" type="button" popovertarget="airBalance" data-i18n="inflation"></button><output id="airReading" for="inflation" aria-live="polite"></output></div>
+      <div id="airLevels" role="group" aria-labelledby="airTitle">
+        <input type="range" id="inflation" min="0" max="100" step="1" value="50" aria-labelledby="airTitle">
+        <div class="airTicks"><button type="button" data-v="soft" data-i18n="soft"></button>
+        <button type="button" data-v="medium" data-i18n="medium"></button>
+        <button type="button" data-v="firm" data-i18n="firm"></button></div>
+      </div>
+      <span id="fixedAir" hidden></span>
+    </div>
+    <div id="airBalance" popover="auto">
+      <button id="balanceClose" type="button" popovertarget="airBalance" popovertargetaction="hide">×</button>
+      <strong id="balanceHeading"></strong>
+      <p id="balanceNow"></p>
+      <p id="balanceMetrics"></p>
+      <p id="balanceDetail"></p>
+      <button type="button" id="balanceApply"></button>
+      <small id="balanceNote"></small>
+    </div>
+    <div id="personTools">
+      <div class="switches">
+        <label class="tg"><input type="checkbox" id="human" checked><span class="sw2"></span><span data-i18n="human"></span></label>
+        <label class="tg"><input type="checkbox" id="pressureLayer" checked><span class="sw2"></span><span data-i18n="pressureLayer"></span></label>
+        <label class="tg"><input type="checkbox" id="pinSwitch"><span class="sw2"></span><span data-i18n="pinSwitch"></span></label>
+      </div>
+      <label id="opacityRow"><span data-i18n="opacity"></span><input id="bodyOpacity" type="range" min="10" max="90" step="1" value="48"><output id="opacityValue" for="bodyOpacity">48%</output></label>
+      <div class="capture"><button type="button" id="save3d" disabled><span aria-hidden="true">↓ </span><span data-i18n="save3d"></span></button><span id="exportError" role="status"></span></div>
+    </div>
+    <div class="hkpis" id="hkpis" aria-live="polite">
+      <div><small data-i18n="kPeak">Peak pressure</small><b><span class="num" data-k="peak">–</span><em>mmHg</em></b></div>
+      <div><small data-i18n="kPoint">Contact P95</small><b><span class="num" data-k="point" data-d="1">–</span><em>mmHg</em></b></div>
+      <div><small data-i18n="kSink">Max sink</small><b><span class="num" data-k="sink" data-d="1">–</span><em>cm</em></b></div>
+      <div><small data-i18n="kArea">Contact area</small><b><span class="num" data-k="area" data-d="3">–</span><em>m²</em></b></div>
+    </div>
+    <div id="alert" class="supportNote" role="status" hidden></div>
+    <p class="hnote" data-i18n="heroNote">Drag 3D to orbit · scroll to zoom · drag body on 2D maps or use sliders to reposition.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="poseTitle" aria-live="polite">
+      <span id="modelName"></span>
+      <div class="poseLine"><h1 id="poseName" aria-describedby="supportName"></h1><span id="supportName"></span></div>
+    </div>
+    <canvas id="gl" role="img" aria-label="3D"></canvas>
+    <div class="fallback"><p data-i18n="fallback"></p><canvas id="flat"></canvas></div>
+    <div id="pending" role="status" data-i18n="computing"></div>
+    <i class="hud-c tl"></i><i class="hud-c tr"></i><i class="hud-c bl"></i><i class="hud-c br"></i>
+    <div class="stage-ui">
+      <label class="stylePick"><span class="styleSample" aria-hidden="true"></span><select id="renderStyle" aria-label="渲染风格"><option value="dark" data-i18n="blueprint">蓝图透视</option><option value="light" data-i18n="productLight">白底产品</option></select></label>
+      <div class="seg sm" id="view3d"><button data-v="3d" class="on">3D</button><button data-v="top" data-i18n="vTop">Top</button><button data-v="side" data-i18n="vSide">Side</button></div>
+      <div class="seg sm" id="exag"><span data-i18n="scale">Depth</span><button data-v="1" class="on">×1</button><button data-v="2">×2</button><button data-v="4">×4</button></div>
+      <button class="chip on" id="grid3d"><span data-i18n="grid3d">10 cm grid</span></button>
+      <button class="chip" id="theme3d"><span data-i18n="themeDark">Lab dark</span></button>
+      <button class="chip" id="analysisToggle" aria-expanded="false" aria-controls="analysis" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 12h4l2.8-4.5 3.6 9 2.9-6 1 1.5H22"/></svg><span data-i18n="analyze"></span></button>
+      <button class="chip" id="breathing" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h11.5a3.5 3.5 0 1 0-3.37-4.45M3 14h15a3 3 0 1 1-2.85 3.95M4 18h5"/></svg><span data-i18n="breathing"></span></button>
+      <button class="chip" id="orbit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17C5.2 16.6 2 14.8 2 12c0-3 4.2-5 10-5s10 2 10 5c0 2.3-2.5 4-6.4 4.7M7.6 13.8l3.2 3.3-3.3 2.6M12 3.5v9"/></svg><span data-i18n="orbit"></span></button>
+      <button class="chip" id="resetView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="resetView"></span></button>
+      <button class="chip" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span data-i18n="replay">Lie down again</span></button>
+      <button class="chip btoggle" id="btoggle" aria-controls="builder" aria-expanded="false"><span data-i18n="customize">Customize pad</span></button>
+    </div>
+    <div id="lensRail" role="group" aria-label="3D"><button type="button" id="renderSwitch" aria-haspopup="dialog" aria-controls="renderPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg><span data-rig="tools"></span></button></div>
+    <aside id="analysis" aria-labelledby="analysisTitle" aria-hidden="true" inert>
+      <div class="scanHead">
+        <strong id="analysisTitle" data-i18n="mapTitle"></strong>
+        <span id="scanPose"></span>
+        <a id="scanCompare" href="compare.html" target="_blank" rel="noopener" data-i18n="scanCompare"></a>
+        <button type="button" id="scanClose"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg></button>
+      </div>
+      <div class="inkTabs" role="group"><button data-ink="soft" data-i18n="softInk"></button><button data-ink="bands" data-i18n="levelInk"></button><button data-ink="sweep" data-i18n="sweepInk"></button></div>
+      <div class="scanField"><canvas id="scanMap" width="1056" height="456" role="img"></canvas><canvas id="scanFlow" width="528" height="228" aria-hidden="true"></canvas><span id="scanPoint" hidden></span></div>
+      <div class="scanKey"><button id="scanPaper" type="button" aria-pressed="false" data-i18n="contourSheet"></button><span>0</span><i></i><span>80+ mmHg</span></div>
+      <canvas id="scanProfile" width="704" height="82" aria-hidden="true"></canvas>
+      <div class="scanValues">
+        <div><span id="scanPressureLabel"></span><b id="scanPressure"></b><small>mmHg</small></div>
+        <div><span id="scanDepthLabel"></span><b id="scanDepth"></b><small>cm</small></div>
+      </div>
+    </aside>
+    <div id="liveSection" aria-hidden="true"><div><span data-i18n="sectionTitle"></span><b></b></div><canvas width="640" height="100"></canvas></div>
+    <aside class="builder" id="builder" inert></aside>
+    <div class="pinhud" id="pinhud"></div>
+    <div class="stage-legend"><b data-i18n="pressure">Pressure</b><span data-i18n="low">Low</span><div class="lgbar" id="lgbar3d"></div><span data-i18n="high">High</span></div>
+    <span class="simLabel" data-i18n="simLabel"></span>
+    <div class="stage-cap" id="stagecap"></div>
+  </div>
+</section>
+
+
+<div class="controls" id="controls">
+  <div class="wrap foldbar">
+    <button id="fold" aria-expanded="false" aria-controls="adjust"><span data-i18n="adjust">Adjust parameters</span><span aria-hidden="true">⌄</span></button>
+    <span id="compact"></span>
+  </div>
+  <div class="wrap ctlin" id="adjust">
+    <div class="cg">
+      <span class="cl" data-i18n="cSleeper">Sleeper</span>
+      <label class="rng"><span data-i18n="cWeight">Weight</span><input id="w" type="range" min="45" max="120" value="75"><b id="wv">75 kg</b></label>
+      <label class="rng"><span data-i18n="cHeight">Height</span><input id="h" type="range" min="150" max="200" value="175"><b id="hv">175 cm</b></label>
+    </div>
+    <div class="cg">
+      <span class="cl" data-i18n="cPos">Position</span>
+      <label class="rng"><span data-i18n="cPosX">Head–Feet</span><input id="ox" type="range" min="-25" max="35" step="1" value="0"><b id="oxv">0 cm</b></label>
+      <label class="rng"><span data-i18n="cPosY">Left–Right</span><input id="oy" type="range" min="-20" max="20" step="1" value="0"><b id="oyv">0 cm</b></label>
+      <button class="mini" id="posreset" data-i18n="cCenter">Center</button>
+    </div>
+    <div class="cg"><span class="cl" data-i18n="cFirm">Air firmness</span><output id="proAir" hidden></output>
+      <div class="seg" id="firm"><button data-v="soft" data-i18n="soft">Soft</button><button data-v="medium" class="on" data-i18n="medium">Medium</button><button data-v="firm" data-i18n="firm">Firm</button></div></div>
+    <div class="cg"><span class="cl" data-i18n="cBase">Map base</span>
+      <div class="seg" id="base"><button data-v="tint" class="on" data-i18n="bTint">Tint</button><button data-v="white" data-i18n="bWhite">White</button><button data-v="dark" data-i18n="bDark">Dark</button></div></div>
+    <div class="cg"><span class="cl" data-i18n="cPalette">Palette</span>
+      <div class="seg" id="palette"><button data-v="classic" class="on" data-i18n="pClassic">Classic</button><button data-v="brand" data-i18n="pBrand">Brand</button></div></div>
+    <div class="cg"><span class="cl" data-i18n="cRender">Map</span>
+      <div class="seg" id="mode"><button data-v="bands" class="on" data-i18n="mBands">Bands</button><button data-v="smooth" data-i18n="mSmooth">Smooth</button></div>
+      <label class="tg"><input type="checkbox" id="outline" checked><span class="sw2"></span><span data-i18n="cOutline">Body outline</span></label></div>
+    <div class="cg"><label class="tg"><input type="checkbox" id="cmp"><span class="sw2"></span><span data-i18n="cCompare">Compare with a generic 2 in. pad</span></label></div>
+    <div class="status" id="status"><i></i><span></span></div>
+  </div>
+</div>
+
+<div class="wrap proSections">
+  
+  <section class="sec" id="maps">
+    <div class="sechead">
+      <div>
+        <h2 data-i18n="simTitle">Compare sleep positions</h2>
+        <p class="lead" data-i18n="simLead">Shows how the mattress cushions pressure points while supporting your body in different sleep positions.</p>
+      </div>
+      <span class="dragtip" data-i18n="dragTip">↔ Drag body on any map to adjust position</span>
+    </div>
+    <div class="grid3" id="cards"></div>
+  </section>
+
+  <section class="sec" id="loadLab" aria-labelledby="loadTitle">
+    <div class="sechead">
+      <div><h2 id="loadTitle"></h2><p class="lead" id="loadIntro"></p></div>
+      <div id="probePose" class="seg">
+        <button data-p="side" data-i18n="side"></button><button data-p="back" data-i18n="back"></button><button data-p="stomach" data-i18n="stomach"></button>
+      </div>
+    </div>
+    <div class="contactLab">
+      <div class="labControls">
+        <label class="tg"><input type="checkbox" id="softToggle" checked><span class="sw2"></span><span id="softLabel"></span></label>
+        <label class="labSlider"><span id="softScale"></span><input type="range" id="softness" min="5" max="150" step="5" value="100"><output id="softAmount"></output></label>
+        <button class="btn" id="softReset"></button>
+        <div class="labLatest"><span id="tissueLabel"></span><strong id="tissueMax">—</strong></div>
+      </div>
+      <div class="labBar">
+        <div class="seg" id="probeTabs">
+          <button data-compare="display" class="on"></button>
+          <button data-compare="shape"></button>
+          <button data-compare="fine"></button>
+        </div>
+        <div class="labScale"><span>0</span><i></i><span>80+ mmHg</span></div>
+      </div>
+      <div class="labPair">
+        <figure><figcaption id="probeCap0"></figcaption><div class="probeField"><canvas id="probe0"></canvas><i></i></div><div class="probeData" id="probeData0"></div></figure>
+        <figure><figcaption id="probeCap1"></figcaption><div class="probeField"><canvas id="probe1"></canvas><i></i></div><div class="probeData" id="probeData1"></div></figure>
+      </div>
+      <div class="labStatus"><p id="probeStatus" role="status"></p><button id="fineCsv" class="btn" hidden></button></div>
+      <p id="probeValue"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="calibration">
+    <div class="sechead"><div><h2 data-i18n="calTitle"></h2><p class="lead" data-i18n="calLead"></p></div></div>
+    <div class="calBox">
+      <p id="fitBanner" role="status" hidden></p>
+      <form id="calForm">
+        <label><span data-i18n="core"></span><input name="tf" id="tf" type="number" min="2" max="15" step="any" required></label>
+        <label>IFD25 · lbf<input name="ifd" id="ifd" type="number" min="5" max="90" step="any" required></label>
+        <label>IFD65 · lbf<input name="ifd65" id="ifd65" type="number" min="5" max="250" step="any" required></label>
+        <label><span data-i18n="air"></span><input name="airKPa" id="airKPa" type="number" min="0" max="8" step="any"></label>
+        <button class="btn primary" type="submit" data-i18n="applyCal"></button>
+        <button class="btn" type="button" id="resetCal" data-i18n="resetCal"></button>
+      </form>
+      <p id="calNotice" role="status"></p>
+      <div id="diagnostics" class="tblwrap"></div>
+      
+      <details id="compareCsv">
+        <summary data-i18n="csvCompare"></summary>
+        <p id="csvHelp"></p>
+        <div class="reading">
+          <select id="csvPose" aria-label="Position"><option value="side" data-i18n="side"></option><option value="back" data-i18n="back"></option><option value="stomach" data-i18n="stomach"></option></select>
+          <select id="csvUnit" aria-label="Pressure unit"><option>mmHg</option><option>kPa</option></select>
+          <select id="csvPitch" aria-label="Sensor spacing"><option value="1">10 mm</option><option value=".5">5 mm</option><option value=".25">2.5 mm</option><option value="2">20 mm</option></select>
+          <input type="file" id="csvIn" accept=".csv,text/csv" aria-label="CSV" aria-describedby="csvHelp">
+          <button class="btn" id="clearCsv" hidden data-i18n="csvClear"></button>
+        </div>
+        <div id="csvSummary" role="status"></div>
+        <div id="fitBar" hidden>
+          <p id="fitInfo"></p>
+          <div class="readouts" id="fitProof"></div>
+          <div class="reading">
+            <button class="btn" id="fitRun"></button>
+            <button class="btn primary" id="fitApply" hidden></button>
+            <button class="btn primary" id="fitUndo" hidden></button>
+            <span id="fitNotice" role="status"></span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  
+  <section class="sec" id="sources">
+    <h2 data-i18n="srcTitle">Data sources & references</h2>
+    <p class="lead" data-i18n="srcLead"></p>
+    <div class="srcgrid">
+      <div class="box reveal"><h4 data-i18n="prodTitle">Product data used</h4><div id="prodlist"></div></div>
+      <div class="box reveal"><h4 data-i18n="valTitle">Validation checks</h4><div id="checks"></div>
+        <h4 style="margin-top:20px" data-i18n="limTitle">Limitations</h4><ul id="limits" class="lim"></ul></div>
+    </div>
+    <div class="box reveal refbox"><h4 data-i18n="refTitle">References</h4><div id="reflist" class="reflist"></div></div>
+  </section>
+
+  
+  <section class="sec" id="data">
+    <h2 data-i18n="dataTitle">Simulation data</h2>
+    <p class="lead" data-i18n="dataLead"></p>
+    <div class="chartrow">
+      <div class="box"><h4 data-i18n="chPeak">Peak pressure by position</h4><svg id="barchart" viewBox="0 0 520 220"></svg></div>
+      <div class="box"><h4 data-i18n="chLoad">Where the body weight goes</h4><div id="loadbars"></div></div>
+    </div>
+    <div class="tblwrap"><table id="tbl"></table></div>
+    <div class="btns" id="dl"></div>
+  </section>
+
+  
+  <section class="sec" id="method">
+    <h2 data-i18n="mTitle">How the simulation works</h2>
+    <div class="steps4" id="steps4"></div>
+    <p style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:18px 0">
+      <small lang="en">Blue Reclining Figure · Model created with <a href="https://www.meshy.ai/" target="_blank" rel="noopener">Meshy</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Original mesh unchanged</small>
+    </p>
+    <div class="method">
+      <div class="box"><h4 data-i18n="mParams">Parameters</h4><table id="ptbl"></table></div>
+      <div class="box"><h4 data-i18n="mCurve">Foam stress–strain curve</h4><svg id="curve" viewBox="0 0 520 245"></svg></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="wrap"><span data-i18n="foot"></span><img width="120" height="28" src="assets/lh.svg" alt="LOST HORIZON"></footer>
+<div id="tip"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="renderPanel" role="dialog" aria-labelledby="rigTitle" popover="auto">
+  <div class="rigHead">
+    <strong id="rigTitle" data-rig="light"></strong>
+    <button type="button" id="rigReset" data-rig="reset"></button>
+    <button type="button" id="rigClose"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+  </div>
+  <div id="rig-light" role="group" aria-labelledby="rigTitle"></div>
+  <div id="rigQuality">
+    <strong id="rigLabel" data-rig="quality"></strong>
+    <div id="rig-quality" role="group" aria-labelledby="rigLabel"></div>
+  </div>
+  <p id="rigHint" aria-live="polite"></p>
+</div>
+
+
+</body>
+</html>

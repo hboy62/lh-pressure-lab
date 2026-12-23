@@ -1,0 +1,6 @@
+LOST HORIZON
+压力分布、下陷和人体形变均为模拟示意。结构厚度和分层距离为便于观察做展示处理。
+Please keep the simulation label and pressure scale in published artwork.
+
+Side and back sleeper models generated with Dreamina Tripo V3.1.
+Stomach sleeper · Blue Reclining Figure · Model created with Meshy (https://www.meshy.ai/) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Original mesh preserved. Runtime pose adjustments and rendering by LOST HORIZON.
