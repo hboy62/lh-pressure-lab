@@ -28,9 +28,9 @@
 
 <link rel="icon" href="assets/lh.svg">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<link rel="stylesheet" href="index-bc200c0b6691.css">
+<link rel="stylesheet" href="index-d0e0dc728357.css">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="figures-ddd0b6170d2a.js">
-<script defer src="studio-f1bb262193ae.js"></script>
+<script defer src="studio-9ad566974cba.js"></script>
 </head>
 <body data-lab="show"><div id="teamLoad" role="status" hidden>
   <div class="loadWrap">
@@ -88,7 +88,7 @@
 
 <nav class="nav">
   <div class="wrap navin">
-    <a class="brand" href="#explore"><img alt="LOST HORIZON" width="135" height="32" src="assets/lh.svg"><span data-i18n="navLab">Pressure lab</span><em class="ver">v5.8</em></a>
+    <a class="brand" href="#explore"><img alt="LOST HORIZON" width="135" height="32" src="assets/lh.svg"><span data-i18n="navLab">Pressure lab</span><em class="ver">v5.9</em></a>
     <div id="tourTools">
       <button id="demoButton" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg><span data-i18n="demo">技术演示</span></button>
       <button id="labButton" disabled aria-haspopup="dialog" aria-controls="labRoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h4c3 0 2 6 6 6s3-6 6-6h4M2 17h20M12 2v5m-2-2 2 2 2-2"/></svg><span data-i18n="response"></span></button>
@@ -130,6 +130,23 @@
   </div>
   <div class="artWorkarea">
   <div class="previewArea">
+    <div id="proofOptions" hidden>
+      <div class="proofOption" id="productOptions">
+        <span id="productHeading" data-i18n="productRender">产品渲染</span>
+        <div class="seg" role="group" aria-labelledby="productHeading">
+          <button type="button" data-product-tone="auto" data-i18n="followCanvas">跟随画布</button>
+          <button type="button" data-product-tone="light" data-i18n="productLight">白底产品</button>
+          <button type="button" data-product-tone="dark" data-i18n="blueprint">蓝图透视</button>
+        </div>
+      </div>
+      <div class="proofOption" id="depthOptions">
+        <span id="depthHeading" data-i18n="depthStyle">下陷图</span>
+        <div class="seg" role="group" aria-labelledby="depthHeading">
+          <button type="button" data-depth-tone="dark" data-i18n="deepBlue">深蓝</button>
+          <button type="button" data-depth-tone="light" data-i18n="brightWhite">白色</button>
+        </div>
+      </div>
+    </div>
     <div id="proof" class="proof">
       <canvas id="artwork" width="1464" height="600" role="img" aria-label="A+"></canvas>
       <canvas id="artFlow" aria-hidden="true"></canvas>
@@ -151,10 +168,18 @@
       <div id="cropWarning" hidden><span></span><button id="fitHeat" data-i18n="fitHeat"></button></div>
     </div>
     <div class="editGroup panelEdit">
-      <div class="seg" id="heatPaper"><button data-sheet="grid" data-i18n="blueGrid"></button><button data-sheet="paper" data-i18n="contourSheet"></button></div>
+      <div class="seg" id="heatPaper"><button data-sheet="grid" data-i18n="blueSheet"></button><button data-sheet="paper" data-i18n="lightSheet"></button></div>
       <div class="panelColors"><span data-i18n="panelFill"></span>
         <button data-swatch="" class="autoFill"></button><button data-swatch="#2D455C"></button><button data-swatch="#12283C"></button><button data-swatch="#E3EFF6"></button><button data-swatch="#FFFFFF"></button>
         <label class="ownFill"><input type="color" id="customFill" value="#2d455c"></label>
+      </div>
+      <div id="gridOptions" class="proofOption">
+        <span id="gridHeading" data-i18n="gridStyle">网格</span>
+        <div class="seg" role="group" aria-labelledby="gridHeading">
+          <button type="button" data-grid-type="none" data-i18n="noGrid">无</button>
+          <button type="button" data-grid-type="lines" data-i18n="lineGrid">细线</button>
+          <button type="button" data-grid-type="dots" data-i18n="dotGrid">点阵</button>
+        </div>
       </div>
       <label><span data-i18n="mesh"></span><input type="range" min="0" max="100" value="50" id="mesh"><output for="mesh"></output></label>
       <div class="inkTabs" role="group"><button data-ink="soft" data-i18n="softInk"></button><button data-ink="bands" data-i18n="levelInk"></button><button data-ink="sweep" data-i18n="sweepInk"></button></div>
@@ -391,8 +416,17 @@
     <div id="airBalance" popover="auto">
       <button id="balanceClose" type="button" popovertarget="airBalance" popovertargetaction="hide">×</button>
       <strong id="balanceHeading"></strong>
+      <div id="balanceControl">
+        <label for="airNumber" data-i18n="inflation"></label>
+        <div class="airStepper">
+          <button type="button" id="airLess">−</button>
+          <input id="airNumber" type="number" min="0" max="100" step="1" value="50" inputmode="numeric" enterkeyhint="done" autocomplete="off">
+          <span aria-hidden="true">/ 100</span>
+          <button type="button" id="airMore">+</button>
+        </div>
+      </div>
       <p id="balanceNow"></p>
-      <p id="balanceMetrics"></p>
+      <p id="balanceMetrics" role="status"></p>
       <p id="balanceDetail"></p>
       <button type="button" id="balanceApply"></button>
       <small id="balanceNote"></small>
