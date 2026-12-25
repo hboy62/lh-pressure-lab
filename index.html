@@ -30,9 +30,9 @@
 
 <link rel="icon" href="assets/lh.svg">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<link rel="stylesheet" href="index-348ad7280b75.css">
+<link rel="stylesheet" href="index-c1c6bb9184ff.css">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="figures-ddd0b6170d2a.js">
-<script defer src="studio-e7d90f80331b.js"></script>
+<script defer src="studio-7bb7635737d8.js"></script>
 </head>
 <body data-lab="show"><div id="teamLoad" role="status" hidden>
   <div class="loadWrap">
@@ -122,17 +122,39 @@
       </div>
       <button type="button" id="engineClose" aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </div>
+    <p class="engineLead" data-i18n="engineLead"></p>
     <div class="engineBody">
       <div id="engineVisual" hidden>
         <div id="enginePose"></div>
         <div id="engineParams"></div>
-        <canvas id="engineMap" width="600" height="262" aria-hidden="true"></canvas>
+        <canvas id="engineMap" width="720" height="314" role="img"></canvas>
         <div class="engineScale"><span data-i18n="low"></span><i></i><span data-i18n="high"></span></div>
+        <dl class="engineMetrics">
+          <div><dt data-i18n="kArea"></dt><dd><b id="engineArea"></b> cm²</dd></div>
+          <div><dt data-i18n="engineMeanLabel"></dt><dd><b id="engineMean"></b> mmHg</dd></div>
+          <div><dt data-i18n="kPeak"></dt><dd><b id="enginePeak"></b> mmHg</dd></div>
+          <div><dt data-i18n="kSink"></dt><dd><b id="engineSink"></b> cm</dd></div>
+        </dl>
       </div>
       <ol class="engineSteps">
-        <li><strong data-i18n="engineContact"></strong><p data-i18n="engineContactText"></p></li>
-        <li><strong data-i18n="engineBalance"></strong><p data-i18n="engineBalanceText"></p></li>
-        <li><strong data-i18n="engineOutput"></strong><p data-i18n="engineOutputText"></p></li>
+        <li>
+          <strong data-i18n="engineContact"></strong>
+          <p data-i18n="engineContactText"></p>
+          <div class="engineResolution">
+            <span><span data-i18n="engineGrid"></span> <b>1 cm × 1 cm</b></span>
+            <span><span data-i18n="engineSampling"></span> <b>2.5 mm</b></span>
+          </div>
+        </li>
+        <li>
+          <strong data-i18n="engineBalance"></strong>
+          <p data-i18n="engineBalanceText"></p>
+          <div class="engineEquation"><b>ΣF = mg</b><span id="engineForce"></span></div>
+        </li>
+        <li>
+          <strong data-i18n="engineOutput"></strong>
+          <p data-i18n="engineOutputText"></p>
+          <div class="engineEquation"><b>P = F / A</b><span data-i18n="engineUnits"></span></div>
+        </li>
       </ol>
     </div>
     <p id="engineNote" data-i18n="engineNote"></p>
