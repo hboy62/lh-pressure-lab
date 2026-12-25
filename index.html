@@ -30,9 +30,9 @@
 
 <link rel="icon" href="assets/lh.svg">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<link rel="stylesheet" href="index-f2dfee07283d.css">
+<link rel="stylesheet" href="index-348ad7280b75.css">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="figures-ddd0b6170d2a.js">
-<script defer src="studio-d5407189fb2e.js"></script>
+<script defer src="studio-e7d90f80331b.js"></script>
 </head>
 <body data-lab="show"><div id="teamLoad" role="status" hidden>
   <div class="loadWrap">
@@ -106,12 +106,42 @@
     </div>
     <div id="lab" class="seg" role="group" aria-label="Mode">
       <button data-lab="show" data-i18n="showMode">Presentation</button>
-      <button data-lab="pro" data-i18n="proMode">Professional</button>
+      <button data-lab="pro" data-i18n="proMode" aria-haspopup="dialog" aria-controls="engineIntro">Professional</button>
     </div>
     <button id="openArt" class="primary" aria-haspopup="dialog" aria-controls="art" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span data-i18n="openArt">导出 A+ 素材</span></button>
     <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="zh">中文</button></div>
   </div>
 </nav>
+
+<dialog id="engineIntro" aria-labelledby="engineTitle" aria-describedby="engineNote">
+  <div class="engineSheet">
+    <div class="engineHead">
+      <div>
+        <div class="engineMode" data-i18n="proMode"></div>
+        <h2 id="engineTitle" data-i18n="engineTitle"></h2>
+      </div>
+      <button type="button" id="engineClose" aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="engineBody">
+      <div id="engineVisual" hidden>
+        <div id="enginePose"></div>
+        <div id="engineParams"></div>
+        <canvas id="engineMap" width="600" height="262" aria-hidden="true"></canvas>
+        <div class="engineScale"><span data-i18n="low"></span><i></i><span data-i18n="high"></span></div>
+      </div>
+      <ol class="engineSteps">
+        <li><strong data-i18n="engineContact"></strong><p data-i18n="engineContactText"></p></li>
+        <li><strong data-i18n="engineBalance"></strong><p data-i18n="engineBalanceText"></p></li>
+        <li><strong data-i18n="engineOutput"></strong><p data-i18n="engineOutputText"></p></li>
+      </ol>
+    </div>
+    <p id="engineNote" data-i18n="engineNote"></p>
+    <div class="engineFoot">
+      <label><input type="checkbox" id="engineSkip"><span data-i18n="engineSkip"></span></label>
+      <button type="button" id="engineContinue" autofocus data-i18n="engineContinue"></button>
+    </div>
+  </div>
+</dialog>
 
 
 <dialog id="art" aria-labelledby="artTitle">
@@ -396,7 +426,9 @@
 <main>
 <section class="hero wrap" id="explore" tabindex="-1" data-enter>
   <div class="hero-txt">
-    <span class="eyebrow"><i></i><span data-i18n="eyebrow">Simulation · 1 cm resolution</span></span>
+    <div class="engineTools"><span class="eyebrow"><i></i><span data-i18n="eyebrow">Simulation · 1 cm resolution</span></span>
+      <button id="engineHelp" type="button" aria-haspopup="dialog" aria-controls="engineIntro"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v2"/></svg><span data-i18n="mTitle"></span></button>
+    </div>
     <h1 class="proHeading" data-i18n="title">Pressure by sleep position</h1>
     <p class="sub" data-i18n="sub">Select a sleep position to see how pressure shifts.</p>
     <div id="specLine"></div>
